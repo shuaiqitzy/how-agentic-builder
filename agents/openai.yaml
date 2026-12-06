@@ -1,0 +1,4 @@
+interface:
+  display_name: "构建自己的 Agent"
+  short_description: "结对学习 Agent 开发，讲清步骤顺序、关键代码与注意点，并持续记录进度"
+  default_prompt: "使用 $how-agentic-builder，带我边做边学地打造 Agent：先规划路线，每次聚焦一步，解释顺序和注意点，给我一个小实践，并维护项目进度与学习反馈。"
