@@ -1,4 +1,4 @@
 interface:
   display_name: "构建自己的 Agent"
-  short_description: "AI 完成 Agent 模块实现，讲清机制与验收，理解确认后逐步接续"
-  default_prompt: "使用 $how-agentic-builder，先规划并比较合适底座，再由你完成当前 Agent 模块，讲解关键代码并演示真实运行，等我明确理解且可以继续后进入下一模块。"
+  short_description: "主会话协调开发与学习子智能体，逐模块实现、验证与理解交接"
+  default_prompt: "使用 $how-agentic-builder，先规划与比较底座，再协调开发与学习子智能体完成当前模块，按实际代码和运行讲解，等我明确理解且可以继续后进入下一模块。"
