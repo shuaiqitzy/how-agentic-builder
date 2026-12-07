@@ -6,10 +6,11 @@
 - 本技能仓库：[shuaiqitzy/how-agentic-builder](https://github.com/shuaiqitzy/how-agentic-builder)。
 - 仓库：[datawhalechina/how-agentic](https://github.com/datawhalechina/how-agentic)。
 - 固定提交：[`7bf76d00290ab9f22a4690215d863f03e4893fc6`](https://github.com/datawhalechina/how-agentic/commit/7bf76d00290ab9f22a4690215d863f03e4893fc6)。
-- 整理日期：2026-12-06。
+- 整理日期：2026-12-06；通用运行机制与协作流程更新：2026-12-07。
 - 阅读范围：中文第 1–10 章的相关机制、章节/实验说明及下列实现抽查。引用定位均固定到上述提交，不依赖 main 后续变化。
 - 本次改编将教材内容重组为开发路由、判断准则和验收建议；合并相近主题、删去案例业务细节，补充了面向其他项目的迁移建议。各专题显式区分仓库机制与迁移建议。
-- 分步规划、边做边学、项目进度文档和实践反馈的协作流程按用户要求补充，见 [项目协作流程](project-workflow.md)；它不作为上游教程原有规范引用。
+- 分步规划、AI 完成实现、用户理解后交接、项目进度与理解反馈按用户要求补充，见 [项目协作流程](project-workflow.md)；它们不作为上游教程原有规范引用。
+- 本技能只指导通用 Agent 构建。教材中的领域应用、训练与具身专题保留来源定位，不提供相应产品能力的实施指南；具体需求写在项目 Prompt 中。
 - 不包含全书正文、媒体、模型权重或可直接运行的上游项目。无需联网即可读取本技能的指导；查阅链接、运行上游章节和核对最新 API 需要相应环境。
 - 教程实现、历史案例和本技能验证是不同证据。本技能不声称完整复现全书实验，也不保证目标服务当前接口与教学版本相同。
 
@@ -115,6 +116,8 @@
 
 核对正文中的训练、环境、奖励和评价设计，以及章节 README 的运行条件；未执行 GPU 训练。
 
+本节仅保留原教材来源索引，不属于本技能的构建路线。
+
 - [code/chapter08/README.md](https://github.com/datawhalechina/how-agentic/blob/7bf76d00290ab9f22a4690215d863f03e4893fc6/code/chapter08/README.md)
 - [code/chapter08/ENVIRONMENT.md](https://github.com/datawhalechina/how-agentic/blob/7bf76d00290ab9f22a4690215d863f03e4893fc6/code/chapter08/ENVIRONMENT.md)
 - [code/chapter08/8-2_returns_environment/README.md](https://github.com/datawhalechina/how-agentic/blob/7bf76d00290ab9f22a4690215d863f03e4893fc6/code/chapter08/8-2_returns_environment/README.md)
@@ -126,6 +129,8 @@
 正文：[第 9 章：具身](https://github.com/datawhalechina/how-agentic/blob/7bf76d00290ab9f22a4690215d863f03e4893fc6/docs/zh/part02/chapter09.md)。
 
 核对观察/动作接口、示范、动作块、独立检查及章节 README 的仿真与迁移边界；未执行仿真或训练。
+
+本节仅保留原教材来源索引，不属于本技能的构建路线。
 
 - [code/chapter09/README.md](https://github.com/datawhalechina/how-agentic/blob/7bf76d00290ab9f22a4690215d863f03e4893fc6/code/chapter09/README.md)
 - [code/chapter09/ENVIRONMENT.md](https://github.com/datawhalechina/how-agentic/blob/7bf76d00290ab9f22a4690215d863f03e4893fc6/code/chapter09/ENVIRONMENT.md)
@@ -143,6 +148,36 @@
 - [code/chapter10/workbench/budget.py](https://github.com/datawhalechina/how-agentic/blob/7bf76d00290ab9f22a4690215d863f03e4893fc6/code/chapter10/workbench/budget.py)
 - [code/chapter10/10-2_durable_execution/README.md](https://github.com/datawhalechina/how-agentic/blob/7bf76d00290ab9f22a4690215d863f03e4893fc6/code/chapter10/10-2_durable_execution/README.md)
 - [code/chapter10/workbench/README.md](https://github.com/datawhalechina/how-agentic/blob/7bf76d00290ab9f22a4690215d863f03e4893fc6/code/chapter10/workbench/README.md)
+
+## 补充工程参考
+
+下列固定快照用于提炼构建决策与故障边界。本技能没有打包、安装或执行这些框架；项目实际复用组件时另记依赖版本、调用接口与验收证据。机制参考不等于当前项目已经具备其能力，也不代表整套架构均适合该项目。
+
+<a id="pi"></a>
+
+### Pi
+
+来源：[earendil-works/pi](https://github.com/earendil-works/pi)，固定提交 [`00ba0b04dd87c8b7b7db5b7c0434d327ff8f9c88`](https://github.com/earendil-works/pi/commit/00ba0b04dd87c8b7b7db5b7c0434d327ff8f9c88)。署名归相应项目作者与贡献者，仓库声明 MIT 许可。
+
+- [agent-core 说明](https://github.com/earendil-works/pi/blob/00ba0b04dd87c8b7b7db5b7c0434d327ff8f9c88/packages/agent/README.md) 与 [循环实现](https://github.com/earendil-works/pi/blob/00ba0b04dd87c8b7b7db5b7c0434d327ff8f9c88/packages/agent/src/agent-loop.ts)：流式事件、工具生命周期、steering 与 follow-up。
+- [会话结构](https://github.com/earendil-works/pi/blob/00ba0b04dd87c8b7b7db5b7c0434d327ff8f9c88/packages/coding-agent/docs/sessions.md)、[扩展钩子](https://github.com/earendil-works/pi/blob/00ba0b04dd87c8b7b7db5b7c0434d327ff8f9c88/packages/coding-agent/docs/extensions.md) 与 [SDK](https://github.com/earendil-works/pi/blob/00ba0b04dd87c8b7b7db5b7c0434d327ff8f9c88/packages/coding-agent/src/core/sdk.ts)：会话树、工具调用前后干预和嵌入接口。
+- [pi-durable](https://github.com/earendil-works/pi/blob/00ba0b04dd87c8b7b7db5b7c0434d327ff8f9c88/packages/durable/README.md)：提交后可见的状态视图、watch、持久任务、工具意图、显式安全重放与 usage。其状态/存储保证有具体宿主条件；CLI/agent-core 与 durable 分别评估，不能把 durable 的保证算给普通 CLI。
+
+采用的是通用机制说明；没有复制 Pi 的运行核心。实际使用代码或包时保留其许可与第三方声明，核对安装版本，不将引用快照当作最新 API 文档。
+
+<a id="dsh"></a>
+
+### DeepSeek Harness
+
+来源：[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)，固定提交 [`da0d9842537f4ce472691d53ad9467eaa5a0b0a8`](https://github.com/deepseek-ai/deepseek-harness/commit/da0d9842537f4ce472691d53ad9467eaa5a0b0a8)。署名归 DeepSeek Harness 作者与贡献者，仓库声明 MIT 许可。
+
+- [架构](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/docs/architecture.md)：能力契约、Provider 组合、Session 日志、模型输入与状态投影。
+- [工具管线](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/core/tools/src/pipeline.ts)：执行前控制、真实执行、结果后处理与结构化返回的边界。
+- [SSH Provider](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/ssh/README.md)：文件、进程和约束共同绑定远程环境，不能由远程路径推断本地文件。
+- [后台任务](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/jobs/README.md)：jobs-local 是进程内、按会话归属的实现；不能直接作为跨服务重启或跨会话外部作业接续的证据。
+- [SDK 协议](https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/sdk/README.md)：客户端驱动子进程的 stdio JSON-RPC，不等于已实现面向远端客户端的网络服务。
+
+采用的是通用机制与限制说明，不要求复刻其完整插件平台，也没有复制其实现。选用具体 profile/Provider 时检查实际挂载、状态后端、生命周期、许可及权限边界。
 
 ## 维护这个技能
 
